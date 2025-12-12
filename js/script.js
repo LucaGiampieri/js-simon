@@ -4,7 +4,10 @@ const countdownOutput = document.getElementById("countdown");
 const instructions = document.getElementById("instructions");
 const numbersList = document.getElementById("numbers-list")
 const answersForm = document.getElementById("answers-form");
-const button = document.querySelector(".btn")
+const form = document.getElementById("answers-form");
+const inputNumber = document.querySelectorAll("#input-group input");
+const message = document.getElementById("message");
+const button = document.querySelector(".btn");
 
 //GENERAZIONE NUMERI RANDOM
 
@@ -23,17 +26,26 @@ function  getArrayRandomNumInRange (minNum, maxNum, tot) {
         const randomNum = getRandomNumInRange(minNum, maxNum);
         //controlliamo se quel numero non sia già contenuto dell'array
         if(!numArray.includes(randomNum)){
-        //se non lo è lo pushamo dentro    
-        numArray.push(randomNum);
+            //se non lo è lo pushamo dentro    
+            numArray.push(randomNum);
         }
     }
     //ritorniamo la stringa di array con il tot di numeri
     return numArray;
 }
 
-//richiamo la funzione e la inseriamo negli appositi <li>
+//invoco la funzione e la salvo in un array
+const numbers = getArrayRandomNumInRange(1, 50, 5);
 
-numbersList.innerHTML = `<li>${getArrayRandomNumInRange(1, 50, 5).join(' ')}</li>`;
+//aggiungiamo un <li> per ogni numero
+for (let i = 0; i < numbers.length; i++) {
+    //creiamo un <li> e lo mettiamo in una varibile
+    const li = document.createElement('li'); 
+    //inseriamo il numero dentro
+    li.textContent = numbers[i];  
+    //lo aggiungiamo alla lista          
+    numbersList.appendChild(li);             
+}
 
 //COUNTDOWN
 
@@ -65,5 +77,44 @@ const countdow = setInterval( () => {
         //teniamo a schermo il countdown
         countdownOutput.innerText = seconds;
     }
+    // un secondo
 },1000)
+
+//andiamo ad atttivare il button del form
+
+//creo un array vuoto in cui inserire u nemeri azzeccati
+    const guessedNumbers = []
+
+form.addEventListener("submit", (event) => {
+    // blocchiamo comportamento di base del form
+    event.preventDefault();
+    //creiamo un ciclo per andare a verificare i numeri
+    for (let i = 0; i < inputNumber.length; i++ ){
+        //andiamo a verificare se il numero dell'utente corrisponde a uno quelli generati randomicamente
+       if( numbers.includes(Number(inputNumber[i].value))){
+        //se combiaca lo salviamo
+        guessedNumbers.push(inputNumber[i].value)
+       }
+    }
+    //disabilitiamo il bottone
+    button.disabled = true;
+    
+     // messaggio se non ci sono numeri che combaciano
+    if (guessedNumbers.length === 0) {
+        message.innerText = "Non hai indovinato nessun numero. Ritenta!";
+        //se combaciano tutti i numeri
+    } else if (guessedNumbers.length === numbers.length) {
+        message.innerText = "Complimenti! Hai indovinato TUTTI i numeri!";
+        //coloriamo di verde
+        message.classList.add("text-success");
+        //tolgiamo il rosso
+        message.classList.remove("text-danger");
+    } else {
+        //se ci sono solo alcuni numeri che combaciano
+        message.innerText = 
+            "Hai indovinato " + guessedNumbers.length + " numero/i: " + guessedNumbers;
+            //togliamo il rosso in modo che rimanga nero (nerutro)
+            message.classList.remove("text-danger")
+    }  
+})
 
