@@ -50,7 +50,7 @@ for (let i = 0; i < numbers.length; i++) {
 //COUNTDOWN
 
 //andiamo a settare una variabile per i secondi 
-let seconds = 30;
+let seconds = 3;
 
 //mettiamo a schermo il countdown
 countdownOutput.innerText = seconds;
@@ -82,18 +82,21 @@ const countdow = setInterval( () => {
 
 //andiamo ad atttivare il button del form
 
-//creo un array vuoto in cui inserire u nemeri azzeccati
-    const guessedNumbers = []
+
 
 form.addEventListener("submit", (event) => {
     // blocchiamo comportamento di base del form
     event.preventDefault();
+    //creo un array vuoto in cui inserire u nemeri azzeccati
+    const guessedNumbers = []
     //creiamo un ciclo per andare a verificare i numeri
     for (let i = 0; i < inputNumber.length; i++ ){
+        //andiamo a creare una variabile dove salvare il numero dell'utente
+        const userNum = Number(inputNumber[i].value);
         //andiamo a verificare se il numero dell'utente corrisponde a uno quelli generati randomicamente
-       if( numbers.includes(Number(inputNumber[i].value))){
+       if( numbers.includes(userNum) && !guessedNumbers.includes(userNum)){
         //se combiaca lo salviamo
-        guessedNumbers.push(inputNumber[i].value)
+        guessedNumbers.push(userNum)
        }
     }
     //disabilitiamo il bottone
